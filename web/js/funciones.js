@@ -1,3 +1,67 @@
+// Muestra el libro mientras se terminan de cargar los recursos de la página.
+(function () {
+    const pageLoader = document.querySelector('[data-page-loader]');
+    if (!pageLoader || document.readyState === 'complete') {
+        return;
+    }
+
+    const startedAt = Date.now();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const minimumVisibleTime = reducedMotion ? 180 : 420;
+    let hideRequested = false;
+
+    function hidePageLoader() {
+        if (hideRequested) {
+            return;
+        }
+
+        hideRequested = true;
+        const remainingTime = Math.max(0, minimumVisibleTime - (Date.now() - startedAt));
+        window.setTimeout(function () {
+            pageLoader.classList.add('is-hiding');
+            document.body.removeAttribute('aria-busy');
+            window.setTimeout(function () {
+                pageLoader.hidden = true;
+                pageLoader.classList.remove('is-hiding');
+            }, 220);
+        }, remainingTime);
+    }
+
+    pageLoader.hidden = false;
+    document.body.setAttribute('aria-busy', 'true');
+
+    function waitForImage(image) {
+        if (image.complete) {
+            return Promise.resolve();
+        }
+
+        return new Promise(function (resolve) {
+            function finishLoading() {
+                resolve();
+            }
+
+            image.addEventListener('load', finishLoading, { once: true });
+            image.addEventListener('error', finishLoading, { once: true });
+            if (image.complete) {
+                finishLoading();
+            }
+        });
+    }
+
+    const imagesReady = Array.from(document.images)
+        .filter(function (image) { return image.loading !== 'lazy'; })
+        .map(waitForImage);
+
+    Promise.all(imagesReady).then(hidePageLoader, function (error) {
+        console.error('No se pudieron comprobar todos los recursos visuales.', error);
+        hidePageLoader();
+    });
+
+    window.addEventListener('load', hidePageLoader, { once: true });
+    window.addEventListener('pageshow', hidePageLoader, { once: true });
+    window.setTimeout(hidePageLoader, 6000);
+}());
+
 document.addEventListener('DOMContentLoaded', function () {
     // Inicializa los controles solo cuando el documento y sus elementos ya están disponibles.
     const heroVideo = document.querySelector('.hero-video');

@@ -75,11 +75,11 @@ include __DIR__ . '/../templates/menu.php';
         <div class="catalog-content">
             <!-- El buscador, el contador y las fichas usan atributos data-* para el filtrado. -->
             <div class="catalog-toolbar">
-                <p><strong data-results-count><?= count($libros) ?></strong> fichas</p>
+                <p><strong data-results-count><?= count($libros) ?></strong> libros</p>
                 <label class="sr-only" for="catalog-search">Buscar por título o género</label>
                 <input id="catalog-search" type="search" placeholder="Buscar por título o género" data-filter-search>
             </div>
-            <p class="notice-inline">Fichas, títulos y cubiertas de muestra. Las cuatro editoriales son inventadas y se incluyen solo como ejemplo; no representan entidades reales.</p>
+            <p class="notice-inline">Fichas, títulos y cubiertas de los libros. Las cuatro editoriales son inventadas y se incluyen solo como ejemplo; no representan entidades reales.</p>
             <div class="catalog-list" data-catalog-list>
                 <!-- Convierte cada elemento de datos en una tarjeta con valores escapados. -->
                 <?php foreach ($libros as $indice => $libro): ?>

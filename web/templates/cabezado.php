@@ -44,6 +44,17 @@ $imagenSocial = $imagenSocial ?? 'https://www.esterlibros.es/images/autora-escri
     <?php endif; ?>
 </head>
 <body class="<?= ($paginaActual ?? '') === 'inicio' ? 'home-page' : '' ?>">
+    <div class="page-loader" data-page-loader role="status" aria-live="polite" aria-atomic="true" hidden>
+        <div class="page-loader-card">
+            <div class="page-loader-book" aria-hidden="true">
+                <span class="page-loader-page page-loader-page-left"></span>
+                <span class="page-loader-page page-loader-page-right"></span>
+                <span class="page-loader-leaf"></span>
+                <span class="page-loader-cover"></span>
+            </div>
+            <p>Cargando la página...</p>
+        </div>
+    </div>
     <!-- Enlace de accesibilidad que permite saltar directamente al contenido principal. -->
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <!-- El banner audiovisual solo aparece en las páginas que lo solicitan. -->
