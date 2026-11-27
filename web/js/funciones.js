@@ -53,6 +53,82 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    const cookieConsent = document.querySelector('[data-cookie-consent]');
+    const consentKey = 'ester-cookie-consent-v1';
+    let savedConsent = null;
+
+    try {
+        savedConsent = window.localStorage.getItem(consentKey);
+    } catch (error) {
+        console.error('No se pudo leer la preferencia de cookies del navegador.', error);
+    }
+
+    function updateContactLinks(choice) {
+        if (choice !== 'accepted' && choice !== 'rejected') {
+            return;
+        }
+
+        document.querySelectorAll('a[href]').forEach(function (link) {
+            const target = new URL(link.href, window.location.href);
+            if (target.origin === window.location.origin && /\/contacto\.php$/i.test(target.pathname)) {
+                target.searchParams.set('cookies', choice);
+                link.href = target.href;
+            }
+        });
+    }
+
+    updateContactLinks(savedConsent);
+
+    if (cookieConsent) {
+        const configureButton = cookieConsent.querySelector('[data-cookie-configure]');
+        const settingsPanel = cookieConsent.querySelector('[data-cookie-settings]');
+        cookieConsent.hidden = savedConsent === 'accepted' || savedConsent === 'rejected';
+
+        function saveCookieChoice(choice) {
+            try {
+                window.localStorage.setItem(consentKey, choice);
+            } catch (error) {
+                console.error('No se pudo guardar la preferencia de cookies del navegador.', error);
+            }
+
+            updateContactLinks(choice);
+            cookieConsent.hidden = true;
+
+            if (choice === 'rejected') {
+                fetch(new URL('paginas/Contacto.php?cookies=rejected', window.location.href), {
+                    credentials: 'same-origin',
+                }).then(function (response) {
+                    if (!response.ok) {
+                        console.error('No se pudo actualizar la preferencia de cookies en el formulario de contacto.');
+                    }
+                }).catch(function (error) {
+                    console.error('No se pudo actualizar la preferencia de cookies en el formulario de contacto.', error);
+                });
+            }
+        }
+
+        cookieConsent.querySelectorAll('[data-cookie-accept]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                saveCookieChoice('accepted');
+            });
+        });
+
+        cookieConsent.querySelectorAll('[data-cookie-reject]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                saveCookieChoice('rejected');
+            });
+        });
+
+        if (configureButton && settingsPanel) {
+            configureButton.addEventListener('click', function () {
+                const isExpanded = configureButton.getAttribute('aria-expanded') === 'true';
+                configureButton.setAttribute('aria-expanded', String(!isExpanded));
+                configureButton.textContent = isExpanded ? 'Configurar cookies' : 'Ocultar configuración';
+                settingsPanel.hidden = isExpanded;
+            });
+        }
+    }
+
     // Si no hay tarjetas, esta página no tiene catálogo y no necesita configurar los filtros.
     const cards = Array.from(document.querySelectorAll('[data-book-card]'));
     if (!cards.length) {

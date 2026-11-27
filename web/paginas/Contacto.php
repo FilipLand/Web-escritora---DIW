@@ -1,9 +1,16 @@
 <?php
-// Inicia la sesión técnica, necesaria únicamente para proteger el formulario con un token CSRF.
+// Inicia una sesión solo si se aceptaron cookies; el formulario también funciona sin ellas.
 require_once __DIR__ . '/../includes/sesion-contacto.php';
-// Genera un token aleatorio por sesión; el formulario lo enviará de vuelta al servidor.
-if (empty($_SESSION['contacto_csrf'])) {
-    $_SESSION['contacto_csrf'] = bin2hex(random_bytes(32));
+$cookieChoice = isset($_GET['cookies']) && $_GET['cookies'] === 'accepted' ? 'accepted' : 'rejected';
+$csrfToken = '';
+if ($cookieChoice === 'accepted') {
+    iniciarSesionContacto();
+    if (empty($_SESSION['contacto_csrf'])) {
+        $_SESSION['contacto_csrf'] = bin2hex(random_bytes(32));
+    }
+    $csrfToken = $_SESSION['contacto_csrf'];
+} elseif (isset($_COOKIE[session_name()])) {
+    eliminarCookieSesionContacto();
 }
 // Configura los metadatos y las rutas relativos a esta página interior.
 $rutaBase = '../';
@@ -61,11 +68,15 @@ $estado = isset($_GET['estado']) ? (string) $_GET['estado'] : '';
                 <p class="form-feedback form-feedback-error" role="alert">Revisa los datos: el nombre, un correo válido y un mensaje son obligatorios.</p>
             <?php elseif ($estado === 'sesion'): ?>
                 <p class="form-feedback form-feedback-error" role="alert">No se pudo validar el formulario. Recarga la página e inténtalo de nuevo.</p>
+            <?php elseif ($estado === 'origen'): ?>
+                <p class="form-feedback form-feedback-error" role="alert">No se pudo verificar el origen del envío. Vuelve a abrir esta página e inténtalo de nuevo.</p>
             <?php endif; ?>
             <!-- Los campos HTML y el controlador formulario.php validan los mismos límites. -->
             <form class="contact-form" action="../formulario.php" method="post">
-                <!-- El servidor compara este valor con el token guardado en la sesión. -->
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['contacto_csrf'], ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="cookie_choice" value="<?= htmlspecialchars($cookieChoice, ENT_QUOTES, 'UTF-8') ?>">
+                <?php if ($cookieChoice === 'accepted'): ?>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                <?php endif; ?>
                 <div class="form-row">
                     <div class="form-field">
                         <label for="nombre">Nombre</label>

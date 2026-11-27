@@ -37,7 +37,7 @@ include __DIR__ . '/templates/menu.php';
     <!-- Presenta la propuesta del sitio y enlaza al catálogo de libros. -->
     <section class="intro section-wrap">
         <div class="intro-copy">
-            <p class="eyebrow"><span aria-hidden="true">✦</span> Fantasía juvenil · 16–24 años</p>
+            <p class="eyebrow"><span aria-hidden="true">✦</span> Fantasía juvenil</p>
             <h1>La vida real<br>puede esperar.<br><span>Hay otros mundos.</span></h1>
             <p class="lead">Magia, misterios y personajes que no tienen todas las respuestas. Encuentra una historia que te haga leer páginas hasta la tarde.</p>
             <div class="home-hero-actions">
@@ -144,6 +144,34 @@ include __DIR__ . '/templates/menu.php';
         <a class="button button-dark" href="paginas/Contacto.php">Escríbeme <span aria-hidden="true">→</span></a>
     </section>
 </main>
+
+<aside class="cookie-consent" data-cookie-consent aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description" hidden>
+    <div class="cookie-consent-panel">
+        <button class="cookie-consent-close" type="button" data-cookie-reject aria-label="Rechazar y cerrar el aviso">×</button>
+        <p class="eyebrow">Tu privacidad</p>
+        <h2 id="cookie-consent-title">Cookies en esta web</h2>
+        <p id="cookie-consent-description">No usamos cookies de analítica ni publicidad. Si aceptas, el formulario utilizará una cookie de sesión para proteger los envíos; si las rechazas, seguirá funcionando sin guardar esa cookie. Tu elección se guardará para no volver a mostrar este aviso.</p>
+        <a class="cookie-consent-link" href="paginas/AvisoLegal.php#cookies">Consulta la política de cookies</a>
+
+        <div class="cookie-settings" id="cookie-settings" data-cookie-settings hidden>
+            <h3>Configurar cookies</h3>
+            <div class="cookie-category">
+                <div>
+                    <strong>Cookie de sesión del formulario</strong>
+                    <p>Si la rechazas, el formulario seguirá protegido mediante una comprobación del origen del envío.</p>
+                </div>
+                <span>Opcional</span>
+            </div>
+            <p class="cookie-settings-note">No se usan cookies de analítica ni publicidad.</p>
+        </div>
+
+        <div class="cookie-consent-actions">
+            <button class="button button-dark" type="button" data-cookie-accept>Aceptar cookies</button>
+            <button class="button button-outline" type="button" data-cookie-reject>Rechazar cookies</button>
+            <button class="cookie-consent-configure" type="button" data-cookie-configure aria-expanded="false" aria-controls="cookie-settings">Configurar cookies</button>
+        </div>
+    </div>
+</aside>
 
 <!-- Añade el pie de página común y cierra el documento HTML. -->
 <?php include __DIR__ . '/templates/piePagina.php'; ?>

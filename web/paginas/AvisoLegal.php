@@ -70,8 +70,8 @@ include __DIR__ . '/../templates/menu.php';
             <section id="cookies" class="legal-section">
                 <p class="eyebrow">E · Cookies</p>
                 <h2>Política de cookies</h2>
-                <p>Este sitio no utiliza cookies de analítica, publicidad ni seguimiento. Solo se crea una cookie técnica de sesión (PHPSESSID) cuando visitas el formulario de contacto. Es necesaria para proteger el formulario frente a envíos falsificados mediante un token de seguridad; no se usa para identificarte ni para elaborar perfiles.</p>
-                <p>La cookie es temporal, se limita a este sitio y se configura como HttpOnly y SameSite=Lax; cuando la web se visita mediante HTTPS también se marca como Secure. La sesión no se inicia en el resto de páginas. Al ser estrictamente necesaria para prestar y proteger el formulario, no se usan cookies opcionales ni se solicita consentimiento para ellas.</p>
+                <p>Este sitio no utiliza cookies de analítica, publicidad ni seguimiento. Si aceptas cookies, se crea una cookie técnica de sesión (PHPSESSID) al visitar el formulario de contacto, para proteger los envíos frente a peticiones falsificadas mediante un token CSRF. Es temporal, está limitada a este sitio y se configura como HttpOnly y SameSite=Lax; cuando la web se visita mediante HTTPS también se marca como Secure.</p>
+                <p>Si rechazas las cookies, no se inicia esa sesión y el formulario sigue funcionando con una comprobación del origen del envío. La elección de aceptar o rechazar se guarda en el almacenamiento local del navegador para no volver a mostrar el aviso; esta preferencia no es una cookie y no se envía al servidor.</p>
                 <p>Los enlaces externos pueden aplicar sus propias políticas cuando los visites.</p>
             </section>
 

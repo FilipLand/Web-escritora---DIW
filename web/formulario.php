@@ -6,15 +6,43 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Método no permitido.');
 }
 
-// Recupera la sesión técnica para validar el token CSRF recibido junto al formulario.
+// Mantiene la validación CSRF por sesión si se aceptaron cookies.
 require_once __DIR__ . '/includes/sesion-contacto.php';
+$cookieChoice = isset($_POST['cookie_choice']) && $_POST['cookie_choice'] === 'accepted' ? 'accepted' : 'rejected';
+$queryCookies = '&cookies=' . $cookieChoice;
 
-$tokenEnviado = isset($_POST['csrf_token']) ? (string) $_POST['csrf_token'] : '';
-$tokenSesion = isset($_SESSION['contacto_csrf']) ? (string) $_SESSION['contacto_csrf'] : '';
-// Compara ambos tokens en tiempo constante y vuelve al formulario si no coinciden.
-if ($tokenEnviado === '' || $tokenSesion === '' || !hash_equals($tokenSesion, $tokenEnviado)) {
-    header('Location: paginas/Contacto.php?estado=sesion', true, 303);
-    exit;
+if ($cookieChoice === 'accepted') {
+    iniciarSesionContacto();
+    $tokenEnviado = isset($_POST['csrf_token']) ? (string) $_POST['csrf_token'] : '';
+    $tokenSesion = isset($_SESSION['contacto_csrf']) ? (string) $_SESSION['contacto_csrf'] : '';
+    if ($tokenEnviado === '' || $tokenSesion === '' || !hash_equals($tokenSesion, $tokenEnviado)) {
+        header('Location: paginas/Contacto.php?estado=sesion' . $queryCookies, true, 303);
+        exit;
+    }
+} else {
+    $esquemaPeticion = !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off' ? 'https' : 'http';
+    $hostPeticion = isset($_SERVER['HTTP_HOST']) ? (string) $_SERVER['HTTP_HOST'] : '';
+    $origenEnviado = isset($_SERVER['HTTP_ORIGIN']) ? (string) $_SERVER['HTTP_ORIGIN'] : '';
+    if ($origenEnviado === '' && isset($_SERVER['HTTP_REFERER'])) {
+        $origenEnviado = (string) $_SERVER['HTTP_REFERER'];
+    }
+
+    $partesOrigen = $origenEnviado !== '' ? parse_url($origenEnviado) : false;
+    $partesPeticion = $hostPeticion !== '' ? parse_url($esquemaPeticion . '://' . $hostPeticion) : false;
+    $origenValido = is_array($partesOrigen)
+        && is_array($partesPeticion)
+        && isset($partesOrigen['scheme'], $partesOrigen['host'], $partesPeticion['host'])
+        && strtolower($partesOrigen['scheme']) === $esquemaPeticion
+        && strtolower($partesOrigen['host']) === strtolower($partesPeticion['host'])
+        && ($partesOrigen['port'] ?? ($esquemaPeticion === 'https' ? 443 : 80))
+            === ($partesPeticion['port'] ?? ($esquemaPeticion === 'https' ? 443 : 80))
+        && !isset($partesOrigen['user'])
+        && !isset($partesOrigen['pass']);
+
+    if (!$origenValido) {
+        header('Location: paginas/Contacto.php?estado=origen' . $queryCookies, true, 303);
+        exit;
+    }
 }
 
 // Normaliza los campos recibidos antes de validar sus límites y contenido.
@@ -35,7 +63,7 @@ if (
     || strlen($mensaje) > 5000
     || !$consentimiento
 ) {
-    header('Location: paginas/Contacto.php?estado=datos', true, 303);
+    header('Location: paginas/Contacto.php?estado=datos' . $queryCookies, true, 303);
     exit;
 }
 
@@ -56,11 +84,13 @@ $cabeceras = [
 
 // Informa del fallo de envío sin mostrar detalles internos del servidor.
 if (!mail('contacto@ester.com', $asuntoCorreo, $cuerpo, implode("\r\n", $cabeceras))) {
-    header('Location: paginas/Contacto.php?estado=no-disponible', true, 303);
+    header('Location: paginas/Contacto.php?estado=no-disponible' . $queryCookies, true, 303);
     exit;
 }
 
-// Consume el token para que no pueda reutilizarse y confirma el envío mediante redirección.
-unset($_SESSION['contacto_csrf']);
-header('Location: paginas/Contacto.php?estado=enviado', true, 303);
+// Consume el token de sesión, si existe, y confirma el envío mediante redirección.
+if ($cookieChoice === 'accepted') {
+    unset($_SESSION['contacto_csrf']);
+}
+header('Location: paginas/Contacto.php?estado=enviado' . $queryCookies, true, 303);
 exit;

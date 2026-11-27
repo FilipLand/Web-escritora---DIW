@@ -13,7 +13,7 @@ $navegacion = [
 ?>
 <!-- Navegación compartida; la página actual se identifica mediante aria-current. -->
 <nav class="site-nav" aria-label="Navegación principal">
-    <?php if ($rutaBase !== ''): ?>
+    <?php if ($rutaBase !== '' || $paginaActual === 'inicio'): ?>
         <a class="nav-brand" href="<?= htmlspecialchars($rutaBase, ENT_QUOTES, 'UTF-8') ?>index.php" aria-label="Ester López Ramos, inicio">
             <img src="<?= htmlspecialchars($rutaBase, ENT_QUOTES, 'UTF-8') ?>images/logo-ester.svg" alt="">
             <span>Ester López Ramos<small>Escritora</small></span>
