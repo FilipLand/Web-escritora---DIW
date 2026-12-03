@@ -63,6 +63,107 @@
 }());
 
 document.addEventListener('DOMContentLoaded', function () {
+    const mainContent = document.querySelector('#contenido');
+    if (mainContent) {
+        mainContent.setAttribute('tabindex', '-1');
+    }
+
+    const a11yToggle = document.querySelector('[data-a11y-toggle]');
+    const a11yPanel = document.querySelector('[data-a11y-panel]');
+    const a11yKey = 'ester-accessibility-v1';
+    const a11yRoot = document.body;
+
+    let a11yOptions = {
+        textSize: 100,
+        contrast: false,
+        links: false,
+        motion: false,
+    };
+
+    try {
+        const savedOptions = window.localStorage.getItem(a11yKey);
+        if (savedOptions) {
+            a11yOptions = Object.assign(a11yOptions, JSON.parse(savedOptions));
+        }
+    } catch (error) {
+        console.error('No se pudieron recuperar las preferencias de accesibilidad.', error);
+    }
+
+    function saveA11yOptions() {
+        try {
+            window.localStorage.setItem(a11yKey, JSON.stringify(a11yOptions));
+        } catch (error) {
+            console.error('No se pudieron guardar las preferencias de accesibilidad.', error);
+        }
+    }
+
+    function applyA11yOptions() {
+        a11yRoot.classList.toggle('a11y-high-contrast', a11yOptions.contrast);
+        a11yRoot.classList.toggle('a11y-links-underlined', a11yOptions.links);
+        a11yRoot.classList.toggle('a11y-reduced-motion', a11yOptions.motion);
+        document.documentElement.style.fontSize = String(a11yOptions.textSize) + '%';
+
+        const contrastButton = document.querySelector('[data-a11y-contrast]');
+        const linksButton = document.querySelector('[data-a11y-links]');
+        const motionButton = document.querySelector('[data-a11y-motion]');
+        if (contrastButton) contrastButton.setAttribute('aria-pressed', String(a11yOptions.contrast));
+        if (linksButton) linksButton.setAttribute('aria-pressed', String(a11yOptions.links));
+        if (motionButton) motionButton.setAttribute('aria-pressed', String(a11yOptions.motion));
+    }
+
+    function setA11yPanelOpen(isOpen) {
+        if (!a11yToggle || !a11yPanel) return;
+        a11yToggle.setAttribute('aria-expanded', String(isOpen));
+        a11yPanel.hidden = !isOpen;
+        if (isOpen) {
+            const firstOption = a11yPanel.querySelector('button');
+            if (firstOption) firstOption.focus();
+        }
+    }
+
+    if (a11yToggle && a11yPanel) {
+        a11yToggle.addEventListener('click', function () {
+            setA11yPanelOpen(a11yToggle.getAttribute('aria-expanded') !== 'true');
+        });
+
+        document.querySelectorAll('[data-a11y-font]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const action = button.dataset.a11yFont;
+                if (action === 'increase') a11yOptions.textSize = Math.min(130, a11yOptions.textSize + 10);
+                if (action === 'decrease') a11yOptions.textSize = Math.max(90, a11yOptions.textSize - 10);
+                if (action === 'reset') a11yOptions.textSize = 100;
+                applyA11yOptions();
+                saveA11yOptions();
+            });
+        });
+
+        [
+            ['data-a11y-contrast', 'contrast'],
+            ['data-a11y-links', 'links'],
+            ['data-a11y-motion', 'motion'],
+        ].forEach(function (item) {
+            const button = document.querySelector('[' + item[0] + ']');
+            if (button) {
+                button.addEventListener('click', function () {
+                    a11yOptions[item[1]] = !a11yOptions[item[1]];
+                    applyA11yOptions();
+                    saveA11yOptions();
+                });
+            }
+        });
+
+        const resetButton = document.querySelector('[data-a11y-reset]');
+        if (resetButton) {
+            resetButton.addEventListener('click', function () {
+                a11yOptions = { textSize: 100, contrast: false, links: false, motion: false };
+                applyA11yOptions();
+                saveA11yOptions();
+            });
+        }
+    }
+
+    applyA11yOptions();
+
     // Inicializa los controles solo cuando el documento y sus elementos ya están disponibles.
     const heroVideo = document.querySelector('.hero-video');
     const videoToggle = document.querySelector('[data-video-toggle]');
@@ -116,6 +217,21 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+
+        if (a11yToggle && a11yPanel && a11yToggle.getAttribute('aria-expanded') === 'true') {
+            setA11yPanelOpen(false);
+            a11yToggle.focus();
+        }
+
+        if (menuButton && menuContent && menuContent.classList.contains('is-open')) {
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuContent.classList.remove('is-open');
+            menuButton.focus();
+        }
+    });
 
     const cookieConsent = document.querySelector('[data-cookie-consent]');
     const consentKey = 'ester-cookie-consent-v1';

@@ -57,6 +57,23 @@ $imagenSocial = $imagenSocial ?? 'https://www.esterlibros.es/images/autora-escri
     </div>
     <!-- Enlace de accesibilidad que permite saltar directamente al contenido principal. -->
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <button class="a11y-toggle" type="button" data-a11y-toggle aria-expanded="false" aria-controls="a11y-panel">
+        <span aria-hidden="true">Aa</span>
+        <span>Accesibilidad</span>
+    </button>
+    <aside class="a11y-panel" id="a11y-panel" data-a11y-panel aria-label="Opciones de accesibilidad" hidden>
+        <h2>Accesibilidad</h2>
+        <p>Personaliza la lectura y la interacción de la página.</p>
+        <div class="a11y-actions">
+            <button type="button" data-a11y-font="decrease" aria-label="Reducir tamaño del texto">A−</button>
+            <button type="button" data-a11y-font="reset" aria-label="Restablecer tamaño del texto">A</button>
+            <button type="button" data-a11y-font="increase" aria-label="Aumentar tamaño del texto">A+</button>
+        </div>
+        <button class="a11y-option" type="button" data-a11y-contrast aria-pressed="false">Alto contraste</button>
+        <button class="a11y-option" type="button" data-a11y-links aria-pressed="false">Subrayar enlaces</button>
+        <button class="a11y-option" type="button" data-a11y-motion aria-pressed="false">Reducir movimiento</button>
+        <button class="a11y-reset" type="button" data-a11y-reset>Restablecer opciones</button>
+    </aside>
     <!-- El banner audiovisual solo aparece en las páginas que lo solicitan. -->
     <?php if (!empty($mostrarBanner)): ?>
         <header class="hero-banner">

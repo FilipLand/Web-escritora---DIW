@@ -38,7 +38,7 @@ include __DIR__ . '/../templates/menu.php';
                 <div><p class="eyebrow">Recuerdos compartidos</p><h2>Eventos anteriores</h2></div>
             </div>
             <div class="empty-card">
-                <span class="empty-icon" aria-hidden="true">✧</span>
+                <span class="empty-icon event-past-icon" aria-hidden="true">✦</span>
                 <h3>Pronto habrá más recuerdos</h3>
                 <p>En esta sección se reunirán los encuentros y actividades en los que haya participado la autora.</p>
                 <a class="text-link" href="Contacto.php">Escríbeme <span aria-hidden="true">→</span></a>
