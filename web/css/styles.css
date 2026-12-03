@@ -3471,7 +3471,7 @@ h3 {
     border-radius: 2px 8px 7px 2px;
     box-shadow: inset 6px 0 8px -8px #786F5F, 1px 2px 0 #D4CBB9;
     transform-origin: left center;
-    animation: page-loader-turn 1.7s ease-in-out infinite;
+    animation: page-loader-turn 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .page-loader-cover {
@@ -3488,7 +3488,7 @@ h3 {
     box-shadow: 2px 3px 2px rgba(32, 40, 32, 0.28);
     transform-origin: right center;
     backface-visibility: hidden;
-    animation: page-loader-open 1.9s ease-in-out infinite;
+    animation: page-loader-open 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .page-loader-cover::before {
@@ -3519,30 +3519,30 @@ h3 {
 }
 
 @keyframes page-loader-open {
-    0%, 15% {
+    0% {
         transform: rotateY(0);
     }
 
-    55%, 76% {
-        transform: rotateY(-155deg);
+    55% {
+        transform: rotateY(-90deg);
     }
 
     100% {
-        transform: rotateY(0);
+        transform: rotateY(-180deg);
     }
 }
 
 @keyframes page-loader-turn {
-    0%, 22% {
+    0% {
         transform: rotateY(0);
     }
 
-    56%, 78% {
-        transform: rotateY(-160deg);
+    56% {
+        transform: rotateY(-90deg);
     }
 
     100% {
-        transform: rotateY(0);
+        transform: rotateY(-180deg);
     }
 }
 

@@ -15,7 +15,7 @@
 
     // Reduce el tiempo y activa la versión corta si el usuario prefiere menos movimiento.
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const minimumVisibleTime = reducedMotion ? 180 : 420;
+    const minimumVisibleTime = reducedMotion ? 180 : 500;
 
     // Evita que el cargador se oculte varias veces por distintos eventos.
     let hideRequested = false;
