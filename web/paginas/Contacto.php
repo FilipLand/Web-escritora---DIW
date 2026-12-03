@@ -26,7 +26,7 @@ include __DIR__ . '/../templates/menu.php';
 $estado = isset($_GET['estado']) ? (string) $_GET['estado'] : '';
 ?>
 
-<main id="contenido" class="page-main">
+<main id="contenido" class="page-main" tabindex="-1">
     <!-- Presentación de la página y medios de contacto de la autora. -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">Estoy al otro lado</p>
@@ -47,11 +47,11 @@ $estado = isset($_GET['estado']) ? (string) $_GET['estado'] : '';
             <div class="social-block">
                 <h3>También en redes</h3>
                 <div class="social-links">
-                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
-                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
-                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
-                    <a href="https://www.escritores.org/" target="_blank" rel="noopener noreferrer">Web de escritoras <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (se abre en una pestaña nueva)">Instagram <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (se abre en una pestaña nueva)">Facebook <span aria-hidden="true">↗</span></a>
+                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (se abre en una pestaña nueva)">X <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube (se abre en una pestaña nueva)">YouTube <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.escritores.org/" target="_blank" rel="noopener noreferrer" aria-label="Web de escritoras (se abre en una pestaña nueva)">Web de escritoras <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </div>
@@ -65,7 +65,7 @@ $estado = isset($_GET['estado']) ? (string) $_GET['estado'] : '';
             <?php elseif ($estado === 'no-disponible'): ?>
                 <p class="form-feedback form-feedback-error" role="alert">El servidor no pudo enviar tu mensaje. Escríbeme directamente a <a href="mailto:contacto@ester.com">contacto@ester.com</a>.</p>
             <?php elseif ($estado === 'datos'): ?>
-                <p class="form-feedback form-feedback-error" role="alert">Revisa los datos: el nombre, un correo válido y un mensaje son obligatorios.</p>
+                <p class="form-feedback form-feedback-error" role="alert">Revisa nombre, correo electrónico, mensaje y consentimiento; comprueba que el correo tenga un formato válido.</p>
             <?php elseif ($estado === 'sesion'): ?>
                 <p class="form-feedback form-feedback-error" role="alert">No se pudo validar el formulario. Recarga la página e inténtalo de nuevo.</p>
             <?php elseif ($estado === 'origen'): ?>
@@ -73,17 +73,18 @@ $estado = isset($_GET['estado']) ? (string) $_GET['estado'] : '';
             <?php endif; ?>
             <!-- Los campos HTML y el controlador formulario.php validan los mismos límites. -->
             <form class="contact-form" action="../formulario.php" method="post">
+                <p class="form-instructions">Los campos indicados como obligatorios y el consentimiento son necesarios.</p>
                 <input type="hidden" name="cookie_choice" value="<?= htmlspecialchars($cookieChoice, ENT_QUOTES, 'UTF-8') ?>">
                 <?php if ($cookieChoice === 'accepted'): ?>
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                 <?php endif; ?>
                 <div class="form-row">
                     <div class="form-field">
-                        <label for="nombre">Nombre</label>
+                        <label for="nombre">Nombre <span class="required-indicator">(obligatorio)</span></label>
                         <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
                     </div>
                     <div class="form-field">
-                        <label for="email">Correo electrónico</label>
+                        <label for="email">Correo electrónico <span class="required-indicator">(obligatorio)</span></label>
                         <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
                     </div>
                 </div>
@@ -92,13 +93,16 @@ $estado = isset($_GET['estado']) ? (string) $_GET['estado'] : '';
                     <input id="asunto" name="asunto" type="text" maxlength="120" value="<?= isset($_GET['asunto']) && $_GET['asunto'] === 'libro' ? 'Consulta sobre un libro' : '' ?>">
                 </div>
                 <div class="form-field">
-                    <label for="mensaje">Mensaje</label>
+                    <label for="mensaje">Mensaje <span class="required-indicator">(obligatorio)</span></label>
                     <textarea id="mensaje" name="mensaje" rows="6" maxlength="5000" required></textarea>
                 </div>
-                <label class="check-row consent-row">
-                    <input type="checkbox" name="consentimiento" value="1" required>
-                    <span>He leído la <a href="AvisoLegal.php#privacidad">información de privacidad</a> y acepto el tratamiento de mis datos para responder a este mensaje.</span>
-                </label>
+                <div class="check-row consent-row">
+                    <input id="consentimiento" type="checkbox" name="consentimiento" value="1" required>
+                    <div>
+                        <label for="consentimiento">He leído y acepto el tratamiento de mis datos personales para responder a este mensaje <span class="required-indicator">(obligatorio)</span>.</label>
+                        <a href="AvisoLegal.php#privacidad">Consultar la información de privacidad</a>
+                    </div>
+                </div>
                 <button class="button button-dark" type="submit">Enviar mensaje <span aria-hidden="true">→</span></button>
                 <!-- Reitera brevemente el uso previsto de los datos enviados. -->
                 <p class="form-privacy">Los datos se utilizarán únicamente para responder a tu consulta. Más información en la <a href="AvisoLegal.php#privacidad">política de privacidad</a>.</p>

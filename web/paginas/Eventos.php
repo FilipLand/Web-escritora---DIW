@@ -12,7 +12,7 @@ include __DIR__ . '/../templates/cabezado.php';
 include __DIR__ . '/../templates/menu.php';
 ?>
 
-<main id="contenido" class="page-main">
+<main id="contenido" class="page-main" tabindex="-1">
     <!-- Explica qué tipo de actividades se publicarán en esta página. -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">Nos encontramos entre páginas</p>

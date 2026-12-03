@@ -41,4 +41,21 @@ $navegacion = [
             <button type="submit" aria-label="Buscar">⌕</button>
         </form>
     </div>
+    <button class="a11y-toggle" type="button" data-a11y-toggle aria-expanded="false" aria-controls="a11y-panel">
+        <span aria-hidden="true">Aa</span>
+        <span>Accesibilidad</span>
+    </button>
+    <div class="a11y-panel" id="a11y-panel" data-a11y-panel role="group" aria-label="Opciones de accesibilidad" hidden>
+        <h2>Accesibilidad</h2>
+        <p>Personaliza la lectura y la interacción de la página.</p>
+        <div class="a11y-actions">
+            <button type="button" data-a11y-font="decrease" aria-label="Reducir tamaño del texto">A−</button>
+            <button type="button" data-a11y-font="reset" aria-label="Restablecer tamaño del texto">A</button>
+            <button type="button" data-a11y-font="increase" aria-label="Aumentar tamaño del texto">A+</button>
+        </div>
+        <button class="a11y-option" type="button" data-a11y-contrast aria-pressed="false">Alto contraste</button>
+        <button class="a11y-option" type="button" data-a11y-links aria-pressed="false">Subrayar enlaces</button>
+        <button class="a11y-option" type="button" data-a11y-motion aria-pressed="false">Reducir movimiento</button>
+        <button class="a11y-reset" type="button" data-a11y-reset>Restablecer opciones</button>
+    </div>
 </nav>

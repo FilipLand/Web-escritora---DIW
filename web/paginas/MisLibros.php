@@ -16,7 +16,7 @@ include __DIR__ . '/../templates/cabezado.php';
 include __DIR__ . '/../templates/menu.php';
 ?>
 
-<main id="contenido" class="page-main">
+<main id="contenido" class="page-main" tabindex="-1">
     <!-- Identidad compacta de la autora y enlace de regreso al inicio. -->
     <div class="catalog-author section-wrap">
         <a href="../index.php" aria-label="Volver al inicio">
@@ -35,8 +35,8 @@ include __DIR__ . '/../templates/menu.php';
     <section class="catalog section-wrap" aria-label="Catálogo de libros">
         <aside class="catalog-sidebar">
             <div class="filter-panel">
-                <h2>Géneros</h2>
-                <div class="filter-options">
+                <h2 id="genres-heading">Géneros</h2>
+                <div class="filter-options" role="group" aria-labelledby="genres-heading">
                     <!-- Genera las casillas desde la lista de géneros configurada arriba. -->
                     <?php foreach ($generos as $genero): ?>
                         <label class="check-row">
@@ -75,7 +75,7 @@ include __DIR__ . '/../templates/menu.php';
         <div class="catalog-content">
             <!-- El buscador, el contador y las fichas usan atributos data-* para el filtrado. -->
             <div class="catalog-toolbar">
-                <p><strong data-results-count><?= count($libros) ?></strong> libros</p>
+                <p role="status" aria-live="polite" aria-atomic="true"><strong data-results-count><?= count($libros) ?></strong> libros</p>
                 <label class="sr-only" for="catalog-search">Buscar por título o género</label>
                 <input id="catalog-search" type="search" placeholder="Buscar por título o género" data-filter-search>
             </div>

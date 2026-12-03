@@ -11,7 +11,7 @@ include __DIR__ . '/../templates/cabezado.php';
 include __DIR__ . '/../templates/menu.php';
 ?>
 
-<main id="contenido" class="page-main legal-main">
+<main id="contenido" class="page-main legal-main" tabindex="-1">
     <!-- Presentación y navegación rápida entre las secciones legales. -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">Información del sitio</p>
@@ -38,7 +38,7 @@ include __DIR__ . '/../templates/menu.php';
                     <div><dt>Titular</dt><dd>Ester López Ramos</dd></div>
                     <div><dt>Domicilio</dt><dd>Carrer del Literat Gabriel Miró, 51, Extramurs, 46008 València, Valencia</dd></div>
                     <div><dt>Correo de contacto</dt><dd><a href="mailto:contacto@ester.com">contacto@ester.com</a></dd></div>
-                    <div><dt>Dominio web</dt><dd><a href="https://www.esterlibros.es/" target="_blank" rel="noopener noreferrer">www.esterlibros.es</a></dd></div>
+                    <div><dt>Dominio web</dt><dd><a href="https://www.esterlibros.es/" target="_blank" rel="noopener noreferrer" aria-label="www.esterlibros.es (se abre en una pestaña nueva)">www.esterlibros.es</a></dd></div>
                 </dl>
                 <h3>Propiedad intelectual e industrial</h3>
                 <p>Los textos, obras literarias, fragmentos, portadas, fotografías, logotipos, diseño gráfico y demás contenidos del sitio pertenecen a la titular o se utilizan con autorización. No se permite su reproducción, distribución o transformación sin permiso previo, salvo en los casos permitidos por la ley.</p>
@@ -50,7 +50,7 @@ include __DIR__ . '/../templates/menu.php';
                 <p><strong>Responsable:</strong> Ester López Ramos. Para cuestiones sobre protección de datos puedes escribir a <a href="mailto:datos@ester.es">datos@ester.es</a>.</p>
                 <p>Los datos enviados mediante el formulario se utilizarán para responder a consultas, propuestas de prensa o solicitudes relacionadas con eventos. No se utilizarán para otros fines ni se cederán a terceros, salvo obligación legal.</p>
                 <p>La base del tratamiento es el consentimiento de la persona que envía el formulario. Los datos se conservarán durante el tiempo necesario para gestionar la consulta y atender posibles responsabilidades.</p>
-                <p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad escribiendo a <a href="mailto:derecho@ester.es">derecho@ester.es</a>. También puedes presentar una reclamación ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>.</p>
+                <p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad escribiendo a <a href="mailto:derecho@ester.es">derecho@ester.es</a>. También puedes presentar una reclamación ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer" aria-label="Agencia Española de Protección de Datos (se abre en una pestaña nueva)">Agencia Española de Protección de Datos</a>.</p>
             </section>
 
             <section id="terminos" class="legal-section">

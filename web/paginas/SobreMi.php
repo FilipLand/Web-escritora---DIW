@@ -11,7 +11,7 @@ include __DIR__ . '/../templates/cabezado.php';
 include __DIR__ . '/../templates/menu.php';
 ?>
 
-<main id="contenido" class="page-main">
+<main id="contenido" class="page-main" tabindex="-1">
     <!-- Presentación breve de la autora y del contenido de esta página. -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">Entre páginas y mundos</p>

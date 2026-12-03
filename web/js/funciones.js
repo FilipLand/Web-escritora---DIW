@@ -63,13 +63,9 @@
 }());
 
 document.addEventListener('DOMContentLoaded', function () {
-    const mainContent = document.querySelector('#contenido');
-    if (mainContent) {
-        mainContent.setAttribute('tabindex', '-1');
-    }
-
     const a11yToggle = document.querySelector('[data-a11y-toggle]');
     const a11yPanel = document.querySelector('[data-a11y-panel]');
+    const siteNav = a11yToggle ? a11yToggle.closest('.site-nav') : null;
     const a11yKey = 'ester-accessibility-v1';
     const a11yRoot = document.body;
 
@@ -83,7 +79,17 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
         const savedOptions = window.localStorage.getItem(a11yKey);
         if (savedOptions) {
-            a11yOptions = Object.assign(a11yOptions, JSON.parse(savedOptions));
+            const parsedOptions = JSON.parse(savedOptions);
+            if (parsedOptions && typeof parsedOptions === 'object' && !Array.isArray(parsedOptions)) {
+                if (Number.isFinite(parsedOptions.textSize)) {
+                    a11yOptions.textSize = Math.min(200, Math.max(90, parsedOptions.textSize));
+                }
+                ['contrast', 'links', 'motion'].forEach(function (key) {
+                    if (typeof parsedOptions[key] === 'boolean') {
+                        a11yOptions[key] = parsedOptions[key];
+                    }
+                });
+            }
         }
     } catch (error) {
         console.error('No se pudieron recuperar las preferencias de accesibilidad.', error);
@@ -97,11 +103,25 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    function setVideoToggleLabel(videoToggle, isPaused) {
+        videoToggle.setAttribute('aria-label', isPaused ? 'Reproducir el vídeo' : 'Pausar el vídeo');
+        videoToggle.innerHTML = isPaused
+            ? '<span aria-hidden="true">▶</span> Reproducir vídeo'
+            : '<span aria-hidden="true">Ⅱ</span> Pausar vídeo';
+    }
+
     function applyA11yOptions() {
         a11yRoot.classList.toggle('a11y-high-contrast', a11yOptions.contrast);
         a11yRoot.classList.toggle('a11y-links-underlined', a11yOptions.links);
         a11yRoot.classList.toggle('a11y-reduced-motion', a11yOptions.motion);
         document.documentElement.style.fontSize = String(a11yOptions.textSize) + '%';
+
+        const heroVideo = document.querySelector('.hero-video');
+        const videoToggle = document.querySelector('[data-video-toggle]');
+        if (a11yOptions.motion && heroVideo && videoToggle) {
+            heroVideo.pause();
+            setVideoToggleLabel(videoToggle, true);
+        }
 
         const contrastButton = document.querySelector('[data-a11y-contrast]');
         const linksButton = document.querySelector('[data-a11y-links]');
@@ -115,6 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!a11yToggle || !a11yPanel) return;
         a11yToggle.setAttribute('aria-expanded', String(isOpen));
         a11yPanel.hidden = !isOpen;
+        if (siteNav) siteNav.classList.toggle('a11y-panel-open', isOpen);
         if (isOpen) {
             const firstOption = a11yPanel.querySelector('button');
             if (firstOption) firstOption.focus();
@@ -129,7 +150,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-a11y-font]').forEach(function (button) {
             button.addEventListener('click', function () {
                 const action = button.dataset.a11yFont;
-                if (action === 'increase') a11yOptions.textSize = Math.min(130, a11yOptions.textSize + 10);
+                if (action === 'increase') a11yOptions.textSize = Math.min(200, a11yOptions.textSize + 10);
                 if (action === 'decrease') a11yOptions.textSize = Math.max(90, a11yOptions.textSize - 10);
                 if (action === 'reset') a11yOptions.textSize = 100;
                 applyA11yOptions();
@@ -170,19 +191,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // El banner y su botón solo existen en la página de inicio.
     if (heroVideo && videoToggle) {
-        // Mantiene sincronizados el texto visible y la etiqueta accesible del botón.
-        const toggleLabel = function (isPaused) {
-            videoToggle.setAttribute('aria-label', isPaused ? 'Reproducir el vídeo' : 'Pausar el vídeo');
-            videoToggle.innerHTML = isPaused
-                ? '<span aria-hidden="true">▶</span> Reproducir vídeo'
-                : '<span aria-hidden="true">Ⅱ</span> Pausar vídeo';
-        };
         // Respeta la preferencia del sistema para reducir el movimiento y pausa el vídeo.
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || a11yOptions.motion;
 
         if (reducedMotion) {
             heroVideo.pause();
-            toggleLabel(true);
+            setVideoToggleLabel(videoToggle, true);
         }
 
         // Permite pausar o reanudar el vídeo y restaura la etiqueta si el navegador no puede reproducirlo.
@@ -191,13 +205,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 const playRequest = heroVideo.play();
                 if (playRequest && typeof playRequest.catch === 'function') {
                     playRequest.catch(function () {
-                        toggleLabel(true);
+                        setVideoToggleLabel(videoToggle, true);
                     });
                 }
-                toggleLabel(false);
+                setVideoToggleLabel(videoToggle, false);
             } else {
                 heroVideo.pause();
-                toggleLabel(true);
+                setVideoToggleLabel(videoToggle, true);
             }
         });
     }
@@ -272,7 +286,12 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             updateContactLinks(choice);
+            const focusWasInBanner = cookieConsent.contains(document.activeElement);
             cookieConsent.hidden = true;
+            if (focusWasInBanner && cookieConsent.nextElementSibling) {
+                const nextSectionLink = cookieConsent.nextElementSibling.querySelector('a, button');
+                if (nextSectionLink) nextSectionLink.focus();
+            }
 
             if (choice === 'rejected') {
                 fetch(new URL('paginas/Contacto.php?cookies=rejected', window.location.href), {

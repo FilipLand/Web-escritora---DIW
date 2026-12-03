@@ -12,7 +12,7 @@ include __DIR__ . '/../templates/cabezado.php';
 include __DIR__ . '/../templates/menu.php';
 ?>
 
-<main id="contenido" class="page-main">
+<main id="contenido" class="page-main" tabindex="-1">
     <!-- Presentación de la sección de noticias, entrevistas y artículos. -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">En los medios</p>

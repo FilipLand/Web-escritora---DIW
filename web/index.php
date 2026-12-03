@@ -33,7 +33,7 @@ include __DIR__ . '/templates/cabezado.php';
 include __DIR__ . '/templates/menu.php';
 ?>
 
-<main id="contenido" class="home-page">
+<main id="contenido" class="home-page" tabindex="-1">
     <!-- Presenta la propuesta del sitio y enlaza al catálogo de libros. -->
     <section class="intro section-wrap">
         <div class="intro-copy">
@@ -44,10 +44,10 @@ include __DIR__ . '/templates/menu.php';
                 <a class="button button-dark" href="paginas/MisLibros.php">Encuentra tu próxima historia <span aria-hidden="true">→</span></a>
                 <a class="text-link" href="paginas/SobreMi.php">Conoce a Ester <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="home-genre-tags" aria-label="Géneros de las historias">
-                <span>Fantasía</span>
-                <span>Misterio</span>
-                <span>Otros mundos</span>
+            <div class="home-genre-tags" role="list" aria-label="Géneros de las historias">
+                <span role="listitem">Fantasía</span>
+                <span role="listitem">Misterio</span>
+                <span role="listitem">Otros mundos</span>
             </div>
         </div>
         <a class="author-teaser" href="paginas/SobreMi.php" aria-label="Conoce a Ester López Ramos">
