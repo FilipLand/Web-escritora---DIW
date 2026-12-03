@@ -17,7 +17,8 @@ include __DIR__ . '/../templates/menu.php';
 ?>
 
 <main id="contenido" class="page-main" tabindex="-1">
-    <!-- Identidad compacta de la autora y enlace de regreso al inicio. -->
+    <!-- BLOQUE DE CONTENIDO 1: IDENTIDAD DE LA AUTORA -->
+    <!-- Mantiene visible una versión compacta del perfil y permite volver al inicio. -->
     <div class="catalog-author section-wrap">
         <a href="../index.php" aria-label="Volver al inicio">
             <img src="../images/autora-escritora.png" alt="Retrato de Ester López Ramos en una librería">

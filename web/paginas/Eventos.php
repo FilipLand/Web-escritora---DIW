@@ -13,7 +13,7 @@ include __DIR__ . '/../templates/menu.php';
 ?>
 
 <main id="contenido" class="page-main" tabindex="-1">
-    <!-- Explica qué tipo de actividades se publicarán en esta página. -->
+    <!-- BLOQUE DE CONTENIDO 1: ENCABEZADO DE LA AGENDA -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">Nos encontramos entre páginas</p>
         <h1>Eventos</h1>

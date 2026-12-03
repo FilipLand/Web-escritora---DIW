@@ -13,7 +13,7 @@ include __DIR__ . '/../templates/menu.php';
 ?>
 
 <main id="contenido" class="page-main" tabindex="-1">
-    <!-- Presentación de la sección de noticias, entrevistas y artículos. -->
+    <!-- BLOQUE DE CONTENIDO 1: ENCABEZADO DE PRENSA -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">En los medios</p>
         <h1>Prensa</h1>

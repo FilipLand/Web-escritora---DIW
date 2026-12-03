@@ -12,7 +12,7 @@ include __DIR__ . '/../templates/menu.php';
 ?>
 
 <main id="contenido" class="page-main legal-main" tabindex="-1">
-    <!-- Presentación y navegación rápida entre las secciones legales. -->
+    <!-- BLOQUE DE CONTENIDO 1: ENCABEZADO E ÍNDICE LEGAL -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">Información del sitio</p>
         <h1>Información legal</h1>

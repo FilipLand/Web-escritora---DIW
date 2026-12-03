@@ -27,7 +27,7 @@ $estado = isset($_GET['estado']) ? (string) $_GET['estado'] : '';
 ?>
 
 <main id="contenido" class="page-main" tabindex="-1">
-    <!-- Presentación de la página y medios de contacto de la autora. -->
+    <!-- BLOQUE DE CONTENIDO 1: ENCABEZADO Y PROPÓSITO -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">Estoy al otro lado</p>
         <h1>Contacto</h1>

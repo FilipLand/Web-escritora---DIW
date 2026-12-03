@@ -1,17 +1,20 @@
 <?php
-// Este endpoint solo acepta envíos del formulario mediante POST.
+// BLOQUE 1: CONTROL DE MÉTODO HTTP
+// Este endpoint solo debe recibir envíos del formulario mediante POST.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     header('Allow: POST');
     exit('Método no permitido.');
 }
 
-// Mantiene la validación CSRF por sesión si se aceptaron cookies.
+// BLOQUE 2: ELECCIÓN DE COOKIES Y VALIDACIÓN CSRF
+// Mantiene la validación por sesión únicamente cuando el usuario aceptó las cookies.
 require_once __DIR__ . '/includes/sesion-contacto.php';
 $cookieChoice = isset($_POST['cookie_choice']) && $_POST['cookie_choice'] === 'accepted' ? 'accepted' : 'rejected';
 $queryCookies = '&cookies=' . $cookieChoice;
 
 if ($cookieChoice === 'accepted') {
+    // Recupera o inicia la sesión y compara el token enviado con el guardado.
     iniciarSesionContacto();
     $tokenEnviado = isset($_POST['csrf_token']) ? (string) $_POST['csrf_token'] : '';
     $tokenSesion = isset($_SESSION['contacto_csrf']) ? (string) $_SESSION['contacto_csrf'] : '';
@@ -20,6 +23,7 @@ if ($cookieChoice === 'accepted') {
         exit;
     }
 } else {
+    // Sin sesión se verifica que el envío proceda del mismo sitio web.
     $esquemaPeticion = !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off' ? 'https' : 'http';
     $hostPeticion = isset($_SERVER['HTTP_HOST']) ? (string) $_SERVER['HTTP_HOST'] : '';
     $origenEnviado = isset($_SERVER['HTTP_ORIGIN']) ? (string) $_SERVER['HTTP_ORIGIN'] : '';
@@ -45,14 +49,16 @@ if ($cookieChoice === 'accepted') {
     }
 }
 
-// Normaliza los campos recibidos antes de validar sus límites y contenido.
+// BLOQUE 3: NORMALIZACIÓN DE LOS DATOS
+// Elimina espacios exteriores sin cambiar el contenido interno introducido por el usuario.
 $nombre = isset($_POST['nombre']) ? trim((string) $_POST['nombre']) : '';
 $email = isset($_POST['email']) ? trim((string) $_POST['email']) : '';
 $asunto = isset($_POST['asunto']) ? trim((string) $_POST['asunto']) : '';
 $mensaje = isset($_POST['mensaje']) ? trim((string) $_POST['mensaje']) : '';
 $consentimiento = isset($_POST['consentimiento']) && $_POST['consentimiento'] === '1';
 
-// Rechaza datos incompletos, de formato inválido o que excedan los límites del formulario.
+// BLOQUE 4: VALIDACIÓN DE LOS CAMPOS
+// Rechaza campos vacíos, formatos inválidos, excesos de longitud o falta de consentimiento.
 if (
     $nombre === ''
     || strlen($nombre) > 100
@@ -67,10 +73,12 @@ if (
     exit;
 }
 
-// Elimina saltos de línea de los encabezados para evitar inyección de cabeceras de correo.
+// BLOQUE 5: PREPARACIÓN SEGURA DEL CORREO
+// Elimina saltos de línea para evitar introducir cabeceras de correo no autorizadas.
 $nombreSeguro = preg_replace('/[\r\n]+/', ' ', $nombre);
 $asuntoSeguro = preg_replace('/[\r\n]+/', ' ', $asunto);
-// Prepara el asunto, el cuerpo de texto y los encabezados del mensaje de correo.
+
+// Construye el asunto, el cuerpo y los encabezados del mensaje.
 $asuntoCorreo = 'Mensaje desde EsterLibros.es';
 if ($asuntoSeguro !== '') {
     $asuntoCorreo .= ' - ' . $asuntoSeguro;
@@ -82,7 +90,8 @@ $cabeceras = [
     'Content-Type: text/plain; charset=UTF-8',
 ];
 
-// Informa del fallo de envío sin mostrar detalles internos del servidor.
+// BLOQUE 6: ENVÍO Y RESPUESTA
+// No revela detalles internos si la función mail no puede completar el envío.
 if (!mail('contacto@ester.com', $asuntoCorreo, $cuerpo, implode("\r\n", $cabeceras))) {
     header('Location: paginas/Contacto.php?estado=no-disponible' . $queryCookies, true, 303);
     exit;

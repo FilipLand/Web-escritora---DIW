@@ -1,5 +1,6 @@
 <?php
-// Datos provisionales que alimentan tanto las tarjetas como sus atributos de filtrado.
+// BASE DE DATOS PROVISIONAL
+// Mientras no exista una base de datos, este array alimenta las tarjetas y sus filtros.
 $libros = [
     [
         'titulo' => 'El bosque de la niebla',

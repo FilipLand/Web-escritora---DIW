@@ -34,7 +34,7 @@ include __DIR__ . '/templates/menu.php';
 ?>
 
 <main id="contenido" class="home-page" tabindex="-1">
-    <!-- Presenta la propuesta del sitio y enlaza al catálogo de libros. -->
+    <!-- BLOQUE DE CONTENIDO 1: PRESENTACIÓN PRINCIPAL -->
     <section class="intro section-wrap">
         <div class="intro-copy">
             <p class="eyebrow"><span aria-hidden="true">✦</span> Fantasía juvenil</p>

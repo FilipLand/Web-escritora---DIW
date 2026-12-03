@@ -12,7 +12,7 @@ include __DIR__ . '/../templates/menu.php';
 ?>
 
 <main id="contenido" class="page-main" tabindex="-1">
-    <!-- Presentación breve de la autora y del contenido de esta página. -->
+    <!-- BLOQUE DE CONTENIDO 1: TÍTULO Y PRESENTACIÓN -->
     <section class="page-heading section-wrap">
         <p class="eyebrow">Entre páginas y mundos</p>
         <h1>Sobre mí</h1>
