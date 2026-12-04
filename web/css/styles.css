@@ -112,9 +112,39 @@ textarea {
     box-shadow: 0 16px 38px rgba(32, 40, 32, 0.22);
 }
 
+.a11y-panel-header {
+    position: sticky;
+    top: -20px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin: -20px -20px 0;
+    padding: 20px 20px 6px;
+    background: var(--white);
+}
+
 .a11y-panel h2 {
+    min-width: 0;
     margin-bottom: 6px;
     font-size: 1.35rem;
+}
+
+.a11y-close {
+    display: inline-flex;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    color: var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
 }
 
 .a11y-panel p {
@@ -1677,6 +1707,8 @@ h3 {
 
     .nav-brand {
         display: inline-flex;
+        flex: 1 1 auto;
+        min-width: 0;
         align-items: center;
         gap: 8px;
         font-family: var(--serif);
@@ -1704,6 +1736,7 @@ h3 {
 
     .menu-toggle {
         display: inline-flex;
+        flex: 0 0 44px;
         width: 44px;
         height: 44px;
         align-items: center;

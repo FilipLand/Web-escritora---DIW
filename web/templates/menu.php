@@ -46,7 +46,10 @@ $navegacion = [
         <span>Accesibilidad</span>
     </button>
     <div class="a11y-panel" id="a11y-panel" data-a11y-panel role="group" aria-label="Opciones de accesibilidad" hidden>
-        <h2>Accesibilidad</h2>
+        <div class="a11y-panel-header">
+            <h2>Accesibilidad</h2>
+            <button class="a11y-close" type="button" data-a11y-close aria-label="Cerrar opciones de accesibilidad">×</button>
+        </div>
         <p>Personaliza la lectura y la interacción de la página.</p>
         <div class="a11y-actions">
             <button type="button" data-a11y-font="decrease" aria-label="Reducir tamaño del texto">A−</button>

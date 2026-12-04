@@ -86,6 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Elementos del panel de opciones de accesibilidad.
     const a11yToggle = document.querySelector('[data-a11y-toggle]');
     const a11yPanel = document.querySelector('[data-a11y-panel]');
+    const a11yClose = document.querySelector('[data-a11y-close]');
     const siteNav = a11yToggle ? a11yToggle.closest('.site-nav') : null;
 
     // Nombre usado para guardar las preferencias de accesibilidad en el navegador.
@@ -174,7 +175,7 @@ document.addEventListener('DOMContentLoaded', function () {
         a11yPanel.hidden = !isOpen;
         if (siteNav) siteNav.classList.toggle('a11y-panel-open', isOpen);
         if (isOpen) {
-            const firstOption = a11yPanel.querySelector('button');
+            const firstOption = a11yPanel.querySelector('[data-a11y-font]');
             if (firstOption) firstOption.focus();
         }
     }
@@ -184,6 +185,13 @@ document.addEventListener('DOMContentLoaded', function () {
         a11yToggle.addEventListener('click', function () {
             setA11yPanelOpen(a11yToggle.getAttribute('aria-expanded') !== 'true');
         });
+
+        if (a11yClose) {
+            a11yClose.addEventListener('click', function () {
+                setA11yPanelOpen(false);
+                a11yToggle.focus();
+            });
+        }
 
         // Botones para aumentar, disminuir y restablecer el tamaño del texto.
         document.querySelectorAll('[data-a11y-font]').forEach(function (button) {
